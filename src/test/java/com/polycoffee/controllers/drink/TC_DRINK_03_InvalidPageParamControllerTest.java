@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import java.util.concurrent.TimeUnit;
+
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -19,6 +22,7 @@ class TC_DRINK_03_InvalidPageParamControllerTest {
 
     @ParameterizedTest(name = "page=\"{0}\" -> service nhận {1}")
     @CsvSource(value = { "abc,1", "'',1", "0,0", "-3,-3", "NIL,1" }, nullValues = "NIL")
+    @Timeout(value = 2, unit = TimeUnit.SECONDS)
     @DisplayName("TC_DRINK_03: page không hợp lệ -> không ném lỗi, vẫn forward list.jsp")
     void invalidPageParam(String pageParam, int expectedPage) throws Exception {
         // Chuẩn bị
