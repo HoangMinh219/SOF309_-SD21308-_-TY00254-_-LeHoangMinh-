@@ -1,18 +1,19 @@
 package com.polycoffee.Entity;
+
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@AllArgsConstructor 
-@NoArgsConstructor 
-@Data 
+/** Bảng bills. status: 0 = đang xử lý, 1 = đã thanh toán, 2 = đã hủy (xem BillStatus). */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Bill {
-    private Integer id;
+    private Long id;
     private Integer userId;
-    private String code;
     private LocalDateTime createdAt;
-    private int total;
-    private String status;
+    private LocalDateTime checkoutAt;
+    private int status;
 }

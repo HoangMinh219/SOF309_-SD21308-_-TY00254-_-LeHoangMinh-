@@ -1,0 +1,12 @@
+<%-- Cần: page (Page), pagerUrl (đường dẫn), query (bộ lọc dạng "a=1&b=2&" hoặc rỗng) --%>
+<c:if test="${page.totalPages > 1}">
+  <div class="pager">
+    <c:forEach begin="1" end="${page.totalPages}" var="i">
+      <c:choose>
+        <c:when test="${i == page.page}"><span class="active">${i}</span></c:when>
+        <c:otherwise><a href="${ctx}${pagerUrl}?${query}page=${i}">${i}</a></c:otherwise>
+      </c:choose>
+    </c:forEach>
+  </div>
+</c:if>
+<p class="muted">Tổng ${page.totalItems} bản ghi, trang ${page.page}/${page.totalPages}</p>

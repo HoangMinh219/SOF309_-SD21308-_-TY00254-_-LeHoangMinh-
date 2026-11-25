@@ -1,0 +1,5 @@
+# Copy thành db.properties rồi sửa cho đúng máy của bạn (db.properties không được commit).
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/polycoffee?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh
+db.username=root
+db.password=

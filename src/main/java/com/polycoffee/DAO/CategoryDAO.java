@@ -1,56 +1,37 @@
 package com.polycoffee.DAO;
+
+import java.util.List;
+
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Util.JdbcUtil;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.ArrayList;
+import com.polycoffee.Util.RowMapper;
 
-public class CategoryDAO{
-    public int insert(Category category){
-        int rows  = 0;
-        String sql = " INSERT INTO categories(name, active) VALUES (?, ?)";
+public class CategoryDAO {
+    private static final RowMapper<Category> MAPPER =
+            rs -> new Category(rs.getInt("id"), rs.getString("name"));
 
-        try (Connection conn = JdbcUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, category.getName());
-            ps.setBoolean(2, category.isActive());
-            rows = ps.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return rows;
+    public List<Category> findAll() {
+        return JdbcUtil.executeQuery("SELECT id, name FROM categories ORDER BY id", MAPPER);
     }
 
-    public List<Category> findAll(){
-        List<Category> list = new ArrayList<>();
-        String sql = "SELECT * FROM categories";
+    public Category findById(int id) {
+        return JdbcUtil.queryOne("SELECT id, name FROM categories WHERE id = ?", MAPPER, id);
+    }
 
-        try(Connection conn = JdbcUtil.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()) {
-            
-            while (rs.next()) {
-                int id = rs.getInt("id");
-                String name = rs.getString("name");
-                boolean active = rs.getBoolean("active");
+    public Category findByName(String name) {
+        return JdbcUtil.queryOne("SELECT id, name FROM categories WHERE LOWER(name) = LOWER(?)", MAPPER, name);
+    }
 
-                Category c = new Category();
-                c.setId(id);
-                c.setName(name);
-                c.setActive(active);
+    /** Trả về id mới sinh. */
+    public int insert(Category category) {
+        return (int) JdbcUtil.executeInsert("INSERT INTO categories(name) VALUES (?)", category.getName());
+    }
 
-                list.add(c);
-            }
-        }
-            catch(SQLException e){
-                e.printStackTrace();
-            }
-            return list;
-        } 
+    public int update(Category category) {
+        return JdbcUtil.executeUpdate("UPDATE categories SET name = ? WHERE id = ?", category.getName(), category.getId());
+    }
+
+    public int delete(int id) {
+        return JdbcUtil.executeUpdate("DELETE FROM categories WHERE id = ?", id);
+    }
 }
-
-        
-

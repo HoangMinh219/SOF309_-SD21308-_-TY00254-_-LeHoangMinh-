@@ -1,0 +1,42 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> - PolyCoffee</title>
+  <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="${ctx}/home">&#9749; PolyCoffee</a>
+  <nav>
+    <a href="${ctx}/home">Trang chủ</a>
+    <c:if test="${not empty sessionScope.user}">
+      <a href="${ctx}/staff/bills">Phiếu bán hàng</a>
+      <c:if test="${sessionScope.user.manager}">
+        <a href="${ctx}/manager/bills">Hóa đơn</a>
+        <a href="${ctx}/manager/categories">Loại đồ uống</a>
+        <a href="${ctx}/manager/drinks">Đồ uống</a>
+        <a href="${ctx}/manager/staff">Nhân viên</a>
+        <a href="${ctx}/manager/stats/top-drinks">Top bán chạy</a>
+        <a href="${ctx}/manager/stats/revenue">Doanh thu</a>
+      </c:if>
+    </c:if>
+  </nav>
+  <span class="user">
+    <c:choose>
+      <c:when test="${not empty sessionScope.user}">
+        <c:out value="${sessionScope.user.fullname}"/> |
+        <a href="${ctx}/change-password" style="color:#f3e7da">Đổi mật khẩu</a> |
+        <a href="${ctx}/logout" style="color:#f3e7da">Đăng xuất</a>
+      </c:when>
+      <c:otherwise><a href="${ctx}/login" style="color:#f3e7da">Đăng nhập</a></c:otherwise>
+    </c:choose>
+  </span>
+</header>
+<main>
+  <c:if test="${not empty flash}"><div class="alert ok"><c:out value="${flash}"/></div></c:if>
+  <c:if test="${not empty flashError}"><div class="alert error"><c:out value="${flashError}"/></div></c:if>
+  <c:if test="${not empty error}"><div class="alert error"><c:out value="${error}"/></div></c:if>

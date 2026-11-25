@@ -1,0 +1,6 @@
+# Copy thành mail.properties. Dùng Gmail: bật xác minh 2 bước và tạo "Mật khẩu ứng dụng".
+mail.host=smtp.gmail.com
+mail.port=587
+mail.username=your_account@gmail.com
+mail.password=app_password
+mail.from=PolyCoffee <your_account@gmail.com>
