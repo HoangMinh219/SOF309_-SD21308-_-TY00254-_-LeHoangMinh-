@@ -53,6 +53,7 @@ class TC_BILL_14_AddItemErrorFlashesAndRedirectsTest {
         web.run(new BillController(billService, drinkService));
 
         assertEquals(403, web.errorStatus());
+        assertNull(web.sessionAttr("flashError"));
         assertNull(web.redirectedTo());
     }
 
@@ -65,6 +66,7 @@ class TC_BILL_14_AddItemErrorFlashesAndRedirectsTest {
         web.run(new BillController(billService, drinkService));
 
         assertEquals(404, web.errorStatus());
+        assertNull(web.sessionAttr("flashError"));
         assertNull(web.redirectedTo());
     }
 }

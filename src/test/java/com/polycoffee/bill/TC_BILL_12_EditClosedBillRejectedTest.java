@@ -17,6 +17,7 @@ import com.polycoffee.DAO.BillDAO;
 import com.polycoffee.DAO.BillDetailDAO;
 import com.polycoffee.DAO.DrinkDAO;
 import com.polycoffee.Entity.User;
+import com.polycoffee.constant.BillStatus;
 import com.polycoffee.dto.BillSummary;
 import com.polycoffee.exception.ValidationException;
 import com.polycoffee.service.BillService;
@@ -52,6 +53,7 @@ class TC_BILL_12_EditClosedBillRejectedTest {
         });
 
         assertTrue(ex.getMessage().contains("không thể chỉnh sửa"), ex.getMessage());
+        assertTrue(ex.getMessage().contains(BillStatus.label(status)), ex.getMessage());
         // Chỉ được phép đọc phiếu để kiểm tra trạng thái, không ghi gì.
         verify(billDAO).findSummaryById(42L);
         verifyNoMoreInteractions(billDAO, detailDAO, drinkDAO);

@@ -2,9 +2,7 @@ package com.polycoffee.bill;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -15,6 +13,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.ArgumentCaptor;
 
 import com.polycoffee.DAO.BillDAO;
 import com.polycoffee.DAO.BillDetailDAO;
@@ -51,9 +50,7 @@ class TC_BILL_05_InvalidQuantityTest {
                 () -> service.addItem(42L, 1, quantity, staff));
 
         assertEquals("Số lượng phải lớn hơn 0", ex.getMessage());
-        verifyNoInteractions(detailDAO, drinkDAO);
-        verify(billDAO, never()).insert(any());
-        verify(billDAO, never()).updateStatus(any(Long.class), any(Integer.class), any());
+        verifyNoInteractions(billDAO, detailDAO, drinkDAO);
     }
 
     @ParameterizedTest(name = "setQuantity quantity={0}")
@@ -66,7 +63,7 @@ class TC_BILL_05_InvalidQuantityTest {
                 () -> service.setQuantity(42L, 1, quantity, staff));
 
         assertEquals("Số lượng phải lớn hơn 0", ex.getMessage());
-        verifyNoInteractions(detailDAO, drinkDAO);
+        verifyNoInteractions(billDAO, detailDAO, drinkDAO);
     }
 
     @Test
@@ -78,7 +75,11 @@ class TC_BILL_05_InvalidQuantityTest {
 
         service.addItem(42L, 1, 1, staff);
 
-        verify(detailDAO).insert(any(BillDetail.class));
+        ArgumentCaptor<BillDetail> captor = ArgumentCaptor.forClass(BillDetail.class);
+        verify(detailDAO).insert(captor.capture());
+        assertEquals(1, captor.getValue().getQuantity());
+        assertEquals(1, captor.getValue().getDrinkId());
+        assertEquals(42L, captor.getValue().getBillId());
     }
 
     @Test

@@ -6,6 +6,6 @@
 * **Kỹ thuật dùng:** `@ParameterizedTest` + `@CsvSource` / `@MethodSource` (giá trị biên), `assertThrows` (ngoại lệ nghiệp vụ), `@Timeout`, `@RepeatedTest`, `ArgumentCaptor`, `verify(..., never())`.
 
 ## Kiểm chứng
-* Lệnh: `mvn test` với JDK 17. Kết quả: **BUILD SUCCESS, 305 lượt test (73 test case), 0 Failure, 0 Error**.
+* Lệnh: `mvn test` với JDK 17. Kết quả: **BUILD SUCCESS, 307 lượt test (73 test case), 0 Failure, 0 Error**.
 * Đối chiếu tự động: mọi ID trong `TEST_CASES.md` có đúng một file cùng tên trong đúng thư mục; không thiếu, không thừa.
 * Cột *Actual result* trong `TEST_CASES.md` lấy từ báo cáo `target/surefire-reports/`.

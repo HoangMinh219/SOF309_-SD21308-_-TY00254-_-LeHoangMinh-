@@ -1,8 +1,10 @@
 package com.polycoffee.bill;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDateTime;
@@ -41,6 +43,8 @@ class TC_BILL_13_OtherStaffBillForbiddenTest {
         givenBillOfStaff3();
 
         assertThrows(ForbiddenException.class, () -> service.getBill(50L, Web.staff(2)));
+        // không lộ chi tiết phiếu của người khác
+        verifyNoInteractions(detailDAO, drinkDAO);
     }
 
     @Test
@@ -53,8 +57,8 @@ class TC_BILL_13_OtherStaffBillForbiddenTest {
         BillView view = service.getBill(50L, Web.manager());
 
         assertSame(lines, view.getLines());
-        org.junit.jupiter.api.Assertions.assertEquals(50L, view.getBill().getId());
-        org.junit.jupiter.api.Assertions.assertEquals(25000L, view.getTotal());
+        assertEquals(50L, view.getBill().getId());
+        assertEquals(25000L, view.getTotal());
     }
 
     @Test
@@ -65,7 +69,7 @@ class TC_BILL_13_OtherStaffBillForbiddenTest {
 
         BillView view = service.getBill(50L, Web.staff(3));
 
-        org.junit.jupiter.api.Assertions.assertEquals(50L, view.getBill().getId());
+        assertEquals(50L, view.getBill().getId());
     }
 
     @Test
@@ -74,5 +78,6 @@ class TC_BILL_13_OtherStaffBillForbiddenTest {
         when(billDAO.findSummaryById(999L)).thenReturn(null);
 
         assertThrows(NotFoundException.class, () -> service.getBill(999L, Web.staff()));
+        verifyNoInteractions(detailDAO, drinkDAO);
     }
 }

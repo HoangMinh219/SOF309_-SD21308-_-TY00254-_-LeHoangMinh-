@@ -2,6 +2,10 @@ package com.polycoffee.bill;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -41,14 +45,17 @@ class TC_BILL_09_PayBillTest {
                 new BillLine(1, "Cà phê sữa", 25000, 0.0, 2),
                 new BillLine(2, "Bạc xỉu", 30000, 0.1, 1)));
         BillService service = new BillService(billDAO, detailDAO, drinkDAO);
-        LocalDateTime before = LocalDateTime.now();
+        LocalDateTime before = LocalDateTime.now().minusSeconds(1);
 
         service.pay(42L, staff);
 
         ArgumentCaptor<LocalDateTime> checkout = ArgumentCaptor.forClass(LocalDateTime.class);
         verify(billDAO, times(1)).updateStatus(eq(42L), eq(BillStatus.PAID), checkout.capture());
+        // Tổng số lần ghi trạng thái cũng chỉ là 1 (không ghi thêm trạng thái khác)
+        verify(billDAO, times(1)).updateStatus(anyLong(), anyInt(), any());
         assertEquals(1, BillStatus.PAID);
         assertNotNull(checkout.getValue());
-        assertEquals(false, checkout.getValue().isBefore(before.minusSeconds(1)));
+        assertFalse(checkout.getValue().isBefore(before), "checkoutAt phải là thời điểm thanh toán");
+        assertFalse(checkout.getValue().isAfter(LocalDateTime.now().plusSeconds(1)), "checkoutAt không ở tương lai");
     }
 }
