@@ -48,7 +48,7 @@ Kiểm thử thủ công bổ sung (chạy trên Tomcat, xem mục 5.3): giao di
 | Hiệu năng tải lớn, kiểm thử xâm nhập chuyên sâu | Quy mô bài tập môn học; chỉ rà soát bảo mật cơ bản ở mục 7 |
 | Tương thích nhiều trình duyệt / thiết bị | Chỉ thử trên Chrome (máy tính) và chế độ responsive |
 | Thanh toán trực tuyến, quên mật khẩu tự phục vụ | Hệ thống không có các chức năng này |
-| Selenium, TestNG, CI/CD | Thuộc các tuần sau của lộ trình |
+| TestNG, CI/CD cho test UI | Thuộc các tuần sau của lộ trình (Selenium POM cơ bản đã làm ở Tuần 3, xem `SELENIUM_UI_TEST.md`) |
 
 ## 3. Phân tích rủi ro
 
