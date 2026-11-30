@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.bill.BillManageController;
+import com.polycoffee.servlet.bill.BillManageServlet;
 import com.polycoffee.service.BillService;
 import com.polycoffee.support.Web;
 
@@ -24,7 +24,7 @@ class TC_BILLM_02_CancelBillControllerTest {
         Web web = Web.post("/manager/bills", "action", "cancel", "id", "42").loginAs(manager);
 
         // Thực hiện
-        web.run(new BillManageController(billService));
+        web.run(new BillManageServlet(billService));
 
         // Kiểm tra
         verify(billService).cancelByManager(42L, manager);
@@ -39,7 +39,7 @@ class TC_BILLM_02_CancelBillControllerTest {
         Web web = Web.post("/manager/bills", "action", "xoa-het", "id", "42").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new BillManageController(mock(BillService.class)));
+        web.run(new BillManageServlet(mock(BillService.class)));
 
         // Kiểm tra
         assertEquals(400, web.errorStatus());

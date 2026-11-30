@@ -1,3 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
 <%-- Cần: page (Page), pagerUrl (đường dẫn), query (bộ lọc dạng "a=1&b=2&" hoặc rỗng) --%>
 <c:if test="${page.totalPages > 1}">
   <div class="pager">

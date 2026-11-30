@@ -9,7 +9,7 @@ import com.polycoffee.Util.JdbcUtil;
 import com.polycoffee.Util.RowMapper;
 import com.polycoffee.dto.BillSummary;
 
-public class BillDAO {
+public class BillDAO implements CrudDAO<Bill, Long> {
     private static final RowMapper<Bill> MAPPER = rs -> new Bill(
             rs.getLong("id"), rs.getInt("user_id"),
             toLocal(rs.getTimestamp("created_at")), toLocal(rs.getTimestamp("checkout_at")),
@@ -31,7 +31,18 @@ public class BillDAO {
         return ts == null ? null : ts.toLocalDateTime();
     }
 
-    public Bill findById(long id) {
+    @Override
+    public List<Bill> findAll() {
+        return findBySql("SELECT id, user_id, created_at, checkout_at, status FROM bills ORDER BY id");
+    }
+
+    @Override
+    public int update(Bill bill) {
+        return updateStatus(bill.getId(), bill.getStatus(), bill.getCheckoutAt());
+    }
+
+    @Override
+    public Bill findById(Long id) {
         return JdbcUtil.queryOne("SELECT id, user_id, created_at, checkout_at, status FROM bills WHERE id = ?", MAPPER, id);
     }
 
@@ -40,7 +51,8 @@ public class BillDAO {
     }
 
     /** Tạo hóa đơn mới ở trạng thái đang xử lý và trả về id. */
-    public long insert(Bill bill) {
+    @Override
+    public Long insert(Bill bill) {
         return JdbcUtil.executeInsert("INSERT INTO bills(user_id, status) VALUES (?, ?)", bill.getUserId(), bill.getStatus());
     }
 
@@ -50,7 +62,8 @@ public class BillDAO {
                 status, checkoutAt == null ? null : Timestamp.valueOf(checkoutAt), id);
     }
 
-    public int delete(long id) {
+    @Override
+    public int delete(Long id) {
         return JdbcUtil.executeUpdate("DELETE FROM bills WHERE id = ?", id);
     }
 
@@ -72,5 +85,10 @@ public class BillDAO {
 
     public long countByUser(int userId) {
         return JdbcUtil.queryOne("SELECT COUNT(*) FROM bills WHERE user_id = ?", rs -> rs.getLong(1), userId);
+    }
+
+    @Override
+    public List<Bill> findBySql(String sql, Object... parameters) {
+        return JdbcUtil.executeQuery(sql, MAPPER, parameters);
     }
 }

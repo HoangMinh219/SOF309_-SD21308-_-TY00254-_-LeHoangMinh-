@@ -20,7 +20,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import com.polycoffee.DAO.CategoryDAO;
 import com.polycoffee.DAO.DrinkDAO;
 import com.polycoffee.Entity.Category;
-import com.polycoffee.controller.category.CategoryController;
+import com.polycoffee.servlet.category.CategoryServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.support.Web;
 
@@ -43,7 +43,7 @@ class TC_CAT_04_SaveErrorForwardsFormControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(new CategoryService(categoryDAO, mock(DrinkDAO.class))));
+        web.run(new CategoryServlet(new CategoryService(categoryDAO, mock(DrinkDAO.class))));
 
         // Kiểm tra
         assertEquals("/WEB-INF/views/manager/category/form.jsp", web.forwardedTo());
@@ -61,7 +61,7 @@ class TC_CAT_04_SaveErrorForwardsFormControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(new CategoryService(categoryDAO, mock(DrinkDAO.class))));
+        web.run(new CategoryServlet(new CategoryService(categoryDAO, mock(DrinkDAO.class))));
 
         // Kiểm tra
         verify(categoryDAO).insert(new Category(null, "a".repeat(100)));

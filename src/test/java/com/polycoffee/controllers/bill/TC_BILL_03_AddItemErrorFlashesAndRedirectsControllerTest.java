@@ -10,7 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.bill.BillController;
+import com.polycoffee.servlet.bill.PosServlet;
 import com.polycoffee.exception.DataAccessException;
 import com.polycoffee.exception.ForbiddenException;
 import com.polycoffee.exception.NotFoundException;
@@ -22,14 +22,14 @@ import com.polycoffee.support.Web;
 /** TC_BILL_03: thêm đồ uống vào phiếu gặp lỗi -> Controller xử lý đúng từng loại ngoại lệ của Service. */
 class TC_BILL_03_AddItemErrorFlashesAndRedirectsControllerTest {
     private BillService billService;
-    private BillController controller;
+    private PosServlet controller;
     private User staff;
     private Web web;
 
     @BeforeEach
     void setUp() {
         billService = mock(BillService.class);
-        controller = new BillController(billService, mock(DrinkService.class));
+        controller = new PosServlet(billService, mock(DrinkService.class));
         staff = Web.staff();
         web = Web.post("/staff/bills", "action", "add", "id", "42", "drinkId", "1", "quantity", "0").loginAs(staff);
     }

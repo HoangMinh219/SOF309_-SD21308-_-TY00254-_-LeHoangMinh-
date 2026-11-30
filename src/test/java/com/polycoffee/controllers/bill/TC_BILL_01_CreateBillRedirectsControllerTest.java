@@ -9,7 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.bill.BillController;
+import com.polycoffee.servlet.bill.PosServlet;
 import com.polycoffee.service.BillService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -27,7 +27,7 @@ class TC_BILL_01_CreateBillRedirectsControllerTest {
         Web web = Web.post("/staff/bills", "action", "create").loginAs(staff);
 
         // Thực hiện
-        web.run(new BillController(billService, mock(DrinkService.class)));
+        web.run(new PosServlet(billService, mock(DrinkService.class)));
 
         // Kiểm tra
         verify(billService).createBill(staff);

@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import com.polycoffee.controller.stats.StatsController;
+import com.polycoffee.servlet.stats.StatsServlet;
 import com.polycoffee.service.StatsService;
 import com.polycoffee.support.Web;
 
@@ -32,7 +32,7 @@ class TC_STATS_03_InvalidDateFormatControllerTest {
         Web web = Web.get("/manager/stats/top-drinks", "from", from).loginAs(Web.manager());
 
         // Thực hiện
-        assertDoesNotThrow(() -> web.run(new StatsController(statsService)));
+        assertDoesNotThrow(() -> web.run(new StatsServlet(statsService)));
 
         // Kiểm tra
         assertTrue(web.<String>attr("error").contains("Ngày không hợp lệ"));

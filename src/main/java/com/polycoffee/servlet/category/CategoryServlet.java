@@ -1,4 +1,4 @@
-package com.polycoffee.controller.category;
+package com.polycoffee.servlet.category;
 
 import java.io.IOException;
 
@@ -17,18 +17,18 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /** Quản lý loại đồ uống (Lab 4 - Bài 4). GET: list/new/edit. POST: save/delete. */
 @WebServlet("/manager/categories")
-public class CategoryController extends HttpServlet {
+public class CategoryServlet extends HttpServlet {
     static final String LIST_VIEW = "/WEB-INF/views/manager/category/list.jsp";
     static final String FORM_VIEW = "/WEB-INF/views/manager/category/form.jsp";
     static final String LIST_URL = "/manager/categories";
 
     private final CategoryService categoryService;
 
-    public CategoryController() {
+    public CategoryServlet() {
         this(new CategoryService());
     }
 
-    public CategoryController(CategoryService categoryService) {
+    public CategoryServlet(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
 
@@ -38,13 +38,12 @@ public class CategoryController extends HttpServlet {
         try {
             if ("new".equals(action)) {
                 req.setAttribute("category", new Category());
-                WebUtil.forward(req, resp, FORM_VIEW);
+                showPage(req, resp, FORM_VIEW);
             } else if ("edit".equals(action)) {
                 req.setAttribute("category", categoryService.findById(ParamUtil.getInt(req, "id", 0)));
-                WebUtil.forward(req, resp, FORM_VIEW);
+                showPage(req, resp, FORM_VIEW);
             } else {
-                req.setAttribute("categories", categoryService.findAll());
-                WebUtil.forward(req, resp, LIST_VIEW);
+                showPage(req, resp, LIST_VIEW);
             }
         } catch (NotFoundException e) {
             resp.sendError(HttpServletResponse.SC_NOT_FOUND, e.getMessage());
@@ -72,7 +71,7 @@ public class CategoryController extends HttpServlet {
                 } catch (ValidationException e) {
                     req.setAttribute("error", e.getMessage());
                     req.setAttribute("category", new Category(id > 0 ? id : null, name));
-                    WebUtil.forward(req, resp, FORM_VIEW);
+                    showPage(req, resp, FORM_VIEW);
                     return;
                 }
             } else {
@@ -86,5 +85,11 @@ public class CategoryController extends HttpServlet {
         } catch (NotFoundException e) {
             resp.sendError(HttpServletResponse.SC_NOT_FOUND, e.getMessage());
         }
+    }
+
+    private void showPage(HttpServletRequest req, HttpServletResponse resp, String view)
+            throws ServletException, IOException {
+        req.setAttribute("categories", categoryService.findAll());
+        WebUtil.forward(req, resp, view);
     }
 }

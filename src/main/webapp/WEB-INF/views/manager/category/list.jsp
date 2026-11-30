@@ -1,18 +1,17 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Loại đồ uống"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
-<h1>Loại đồ uống</h1>
-<p><a class="btn" href="${ctx}/manager/categories?action=new">+ Thêm loại</a></p>
+<%@ include file="/WEB-INF/views/manager/category/_form.jspf" %>
 <div class="card">
+<h2>Danh sách loại đồ uống</h2>
 <table>
   <tr><th>Mã</th><th>Tên loại</th><th></th></tr>
   <c:forEach var="c" items="${categories}">
     <tr>
       <td>${c.id}</td><td><c:out value="${c.name}"/></td>
       <td class="num">
-        <a class="btn small secondary" href="${ctx}/manager/categories?action=edit&id=${c.id}">Sửa</a>
+        <a class="btn small secondary" href="${ctx}/manager/categories?action=edit&id=${c.id}">Chỉnh sửa</a>
         <form class="inline" method="post" action="${ctx}/manager/categories" onsubmit="return confirm('Xóa loại này?')">
           <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${c.id}">
           <button class="btn small danger" type="submit">Xóa</button>

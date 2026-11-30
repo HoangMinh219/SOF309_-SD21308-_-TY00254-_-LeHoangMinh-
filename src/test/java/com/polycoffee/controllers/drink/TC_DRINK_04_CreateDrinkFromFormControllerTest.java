@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import com.polycoffee.Entity.Drink;
-import com.polycoffee.controller.drink.DrinkController;
+import com.polycoffee.servlet.drink.DrinkServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -29,7 +29,7 @@ class TC_DRINK_04_CreateDrinkFromFormControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new DrinkController(drinkService, categoryService));
+        web.run(new DrinkServlet(drinkService, categoryService));
 
         // Kiểm tra
         ArgumentCaptor<Drink> captor = ArgumentCaptor.forClass(Drink.class);

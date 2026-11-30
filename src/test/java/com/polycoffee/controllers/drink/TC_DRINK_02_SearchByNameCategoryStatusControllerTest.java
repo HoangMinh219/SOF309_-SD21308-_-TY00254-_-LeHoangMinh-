@@ -8,7 +8,7 @@ import static org.mockito.Mockito.verify;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.drink.DrinkController;
+import com.polycoffee.servlet.drink.DrinkServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -26,7 +26,7 @@ class TC_DRINK_02_SearchByNameCategoryStatusControllerTest {
                 "available", "false", "page", "2").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new DrinkController(drinkService, categoryService));
+        web.run(new DrinkServlet(drinkService, categoryService));
 
         // Kiểm tra
         verify(drinkService).search("cà phê", 1, false, 2);

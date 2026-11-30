@@ -1,4 +1,4 @@
-package com.polycoffee.controller.auth;
+package com.polycoffee.servlet.auth;
 
 import java.io.IOException;
 
@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /** Y1: đăng nhập, đăng xuất, đổi mật khẩu (Lab 4 - Bài 3). */
 @WebServlet(urlPatterns = {"/login", "/logout", "/change-password"})
-public class AuthController extends HttpServlet {
+public class AuthServlet extends HttpServlet {
     static final String LOGIN_VIEW = "/WEB-INF/views/auth/login.jsp";
     static final String CHANGE_PASSWORD_VIEW = "/WEB-INF/views/auth/change-password.jsp";
     public static final String MANAGER_HOME = "/manager/bills";
@@ -26,11 +26,11 @@ public class AuthController extends HttpServlet {
 
     private final AuthService authService;
 
-    public AuthController() {
+    public AuthServlet() {
         this(new AuthService());
     }
 
-    public AuthController(AuthService authService) {
+    public AuthServlet(AuthService authService) {
         this.authService = authService;
     }
 

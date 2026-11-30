@@ -1,4 +1,4 @@
-package com.polycoffee.controller.staff;
+package com.polycoffee.servlet.staff;
 
 import java.io.IOException;
 
@@ -17,18 +17,18 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /** Quản lý nhân viên: tìm kiếm (tên, email, trạng thái) + phân trang, CRUD, cấp lại mật khẩu (Lab 5 - Bài 2, 3). */
 @WebServlet("/manager/staff")
-public class StaffController extends HttpServlet {
+public class StaffServlet extends HttpServlet {
     static final String LIST_VIEW = "/WEB-INF/views/manager/staff/list.jsp";
     static final String FORM_VIEW = "/WEB-INF/views/manager/staff/form.jsp";
     static final String LIST_URL = "/manager/staff";
 
     private final UserService userService;
 
-    public StaffController() {
+    public StaffServlet() {
         this(new UserService());
     }
 
-    public StaffController(UserService userService) {
+    public StaffServlet(UserService userService) {
         this.userService = userService;
     }
 

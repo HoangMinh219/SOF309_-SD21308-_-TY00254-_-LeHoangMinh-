@@ -16,7 +16,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import com.polycoffee.DAO.UserDAO;
 import com.polycoffee.Entity.User;
 import com.polycoffee.Util.PasswordUtil;
-import com.polycoffee.controller.auth.AuthController;
+import com.polycoffee.servlet.auth.AuthServlet;
 import com.polycoffee.service.AuthService;
 import com.polycoffee.support.Web;
 
@@ -45,7 +45,7 @@ class TC_AUTH_03_LoginFailureForwardControllerTest {
         Web web = Web.post("/login", "email", email, "password", password);
 
         // Thực hiện
-        web.run(new AuthController(new AuthService(userDAO)));
+        web.run(new AuthServlet(new AuthService(userDAO)));
 
         // Kiểm tra
         assertEquals("/WEB-INF/views/auth/login.jsp", web.forwardedTo());

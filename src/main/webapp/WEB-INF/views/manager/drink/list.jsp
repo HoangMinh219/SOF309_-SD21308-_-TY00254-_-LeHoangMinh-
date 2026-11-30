@@ -3,7 +3,10 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Đồ uống"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
-<h1>Đồ uống</h1>
+<div class="page-heading">
+  <h1>Danh sách đồ uống</h1>
+  <a class="btn ok" href="${ctx}/manager/drinks?action=new">Thêm mới</a>
+</div>
 <div class="card">
   <form method="get" action="${ctx}/manager/drinks" class="row">
     <div><label for="keyword">Tên đồ uống</label><input id="keyword" name="keyword" maxlength="100" value="<c:out value='${keyword}'/>"></div>
@@ -20,10 +23,9 @@
     <div class="fit"><button class="btn" type="submit">Tìm kiếm</button></div>
   </form>
 </div>
-<p><a class="btn" href="${ctx}/manager/drinks?action=new">+ Thêm đồ uống</a></p>
 <div class="card">
 <table>
-  <tr><th>Mã</th><th>Ảnh</th><th>Tên</th><th>Loại</th><th class="num">Đơn giá</th><th class="num">Giảm</th><th>Trạng thái</th><th></th></tr>
+  <tr><th>Mã</th><th>Ảnh</th><th>Tên</th><th>Loại</th><th class="num">Đơn giá</th><th class="num">Giảm</th><th>Trạng thái</th><th class="num">Hành động</th></tr>
   <c:forEach var="d" items="${page.items}">
     <tr>
       <td>${d.id}</td>

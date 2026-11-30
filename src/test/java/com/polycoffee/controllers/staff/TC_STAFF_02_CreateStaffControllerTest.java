@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.staff.StaffController;
+import com.polycoffee.servlet.staff.StaffServlet;
 import com.polycoffee.service.UserService;
 import com.polycoffee.support.Web;
 
@@ -28,7 +28,7 @@ class TC_STAFF_02_CreateStaffControllerTest {
                 "email", "an@polycoffee.com", "password", "abc123", "enabled", "true");
         web.loginAs(Web.manager());
         // Thực hiện
-        web.run(new StaffController(service));
+        web.run(new StaffServlet(service));
         // Kiểm tra
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(service).create(captor.capture(), eq("abc123"));

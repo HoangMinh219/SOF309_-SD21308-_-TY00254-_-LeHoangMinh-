@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Entity.Drink;
-import com.polycoffee.controller.home.HomeController;
+import com.polycoffee.servlet.home.HomeServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -33,7 +33,7 @@ class TC_HOME_01_ShowDrinksControllerTest {
         Web web = Web.get("/home");
 
         // Thực hiện
-        web.run(new HomeController(drinkService, categoryService));
+        web.run(new HomeServlet(drinkService, categoryService));
 
         // Kiểm tra
         List<Drink> drinks = web.attr("drinks");

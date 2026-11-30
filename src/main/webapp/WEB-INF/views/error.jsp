@@ -1,7 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page isErrorPage="true" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ page isErrorPage="true" %>
 <c:set var="pageTitle" value="Lỗi"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
 <div class="card">

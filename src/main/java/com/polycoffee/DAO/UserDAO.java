@@ -7,18 +7,20 @@ import com.polycoffee.Entity.User;
 import com.polycoffee.Util.JdbcUtil;
 import com.polycoffee.Util.RowMapper;
 
-public class UserDAO {
+public class UserDAO implements CrudDAO<User, Integer> {
     private static final String COLUMNS = "id, fullname, email, password, manager, enabled";
 
     private static final RowMapper<User> MAPPER = rs -> new User(
             rs.getInt("id"), rs.getString("fullname"), rs.getString("email"),
             rs.getString("password"), rs.getBoolean("manager"), rs.getBoolean("enabled"));
 
+    @Override
     public List<User> findAll() {
-        return JdbcUtil.executeQuery("SELECT " + COLUMNS + " FROM users ORDER BY id", MAPPER);
+        return findBySql("SELECT " + COLUMNS + " FROM users ORDER BY id");
     }
 
-    public User findById(int id) {
+    @Override
+    public User findById(Integer id) {
         return JdbcUtil.queryOne("SELECT " + COLUMNS + " FROM users WHERE id = ?", MAPPER, id);
     }
 
@@ -60,13 +62,15 @@ public class UserDAO {
         return where.toString();
     }
 
-    public int insert(User u) {
+    @Override
+    public Integer insert(User u) {
         return (int) JdbcUtil.executeInsert(
                 "INSERT INTO users(fullname, email, password, manager, enabled) VALUES (?,?,?,?,?)",
                 u.getFullname(), u.getEmail(), u.getPassword(), u.isManager(), u.isEnabled());
     }
 
     /** Không đổi mật khẩu; dùng updatePassword để đổi. */
+    @Override
     public int update(User u) {
         return JdbcUtil.executeUpdate(
                 "UPDATE users SET fullname=?, email=?, manager=?, enabled=? WHERE id=?",
@@ -77,7 +81,13 @@ public class UserDAO {
         return JdbcUtil.executeUpdate("UPDATE users SET password = ? WHERE id = ?", passwordHash, id);
     }
 
-    public int delete(int id) {
+    @Override
+    public int delete(Integer id) {
         return JdbcUtil.executeUpdate("DELETE FROM users WHERE id = ?", id);
+    }
+
+    @Override
+    public List<User> findBySql(String sql, Object... parameters) {
+        return JdbcUtil.executeQuery(sql, MAPPER, parameters);
     }
 }

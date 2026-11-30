@@ -10,7 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.Category;
-import com.polycoffee.controller.category.CategoryController;
+import com.polycoffee.servlet.category.CategoryServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.support.Web;
 
@@ -27,7 +27,7 @@ class TC_CAT_01_ListCategoriesControllerTest {
         Web web = Web.get("/manager/categories").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(service));
+        web.run(new CategoryServlet(service));
 
         // Kiểm tra
         List<Category> categories = web.attr("categories");

@@ -1,9 +1,11 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Nhân viên"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
-<h1>Nhân viên</h1>
+<div class="page-heading">
+  <h1>Danh sách nhân viên</h1>
+  <a class="btn ok" href="${ctx}/manager/staff?action=new">Thêm mới</a>
+</div>
 <div class="card">
   <form method="get" action="${ctx}/manager/staff" class="row">
     <div><label for="name">Tên nhân viên</label><input id="name" name="name" maxlength="100" value="<c:out value='${name}'/>"></div>
@@ -17,10 +19,9 @@
     <div class="fit"><button class="btn" type="submit">Tìm kiếm</button></div>
   </form>
 </div>
-<p><a class="btn" href="${ctx}/manager/staff?action=new">+ Thêm nhân viên</a></p>
 <div class="card">
 <table>
-  <tr><th>Mã</th><th>Họ tên</th><th>Email</th><th>Trạng thái</th><th></th></tr>
+  <tr><th>Mã</th><th>Họ tên</th><th>Email</th><th>Trạng thái</th><th class="num">Hành động</th></tr>
   <c:forEach var="u" items="${page.items}">
     <tr>
       <td>${u.id}</td><td><c:out value="${u.fullname}"/></td><td><c:out value="${u.email}"/></td>

@@ -1,4 +1,4 @@
-package com.polycoffee.controller.bill;
+package com.polycoffee.servlet.bill;
 
 import java.io.IOException;
 
@@ -24,7 +24,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * POST: create, add, update, remove, pay, cancel.
  */
 @WebServlet("/staff/bills")
-public class BillController extends HttpServlet {
+public class PosServlet extends HttpServlet {
     static final String LIST_VIEW = "/WEB-INF/views/staff/bill/list.jsp";
     static final String DETAIL_VIEW = "/WEB-INF/views/staff/bill/detail.jsp";
     static final String BASE_URL = "/staff/bills";
@@ -32,11 +32,11 @@ public class BillController extends HttpServlet {
     private final BillService billService;
     private final DrinkService drinkService;
 
-    public BillController() {
+    public PosServlet() {
         this(new BillService(), new DrinkService());
     }
 
-    public BillController(BillService billService, DrinkService drinkService) {
+    public PosServlet(BillService billService, DrinkService drinkService) {
         this.billService = billService;
         this.drinkService = drinkService;
     }

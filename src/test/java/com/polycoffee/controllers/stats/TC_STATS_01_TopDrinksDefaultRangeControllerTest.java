@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.stats.StatsController;
+import com.polycoffee.servlet.stats.StatsServlet;
 import com.polycoffee.dto.TopDrink;
 import com.polycoffee.service.StatsService;
 import com.polycoffee.support.Web;
@@ -30,7 +30,7 @@ class TC_STATS_01_TopDrinksDefaultRangeControllerTest {
         Web web = Web.get("/manager/stats/top-drinks").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new StatsController(statsService));
+        web.run(new StatsServlet(statsService));
 
         // Kiểm tra
         verify(statsService).topDrinks(today.minusDays(29), today);

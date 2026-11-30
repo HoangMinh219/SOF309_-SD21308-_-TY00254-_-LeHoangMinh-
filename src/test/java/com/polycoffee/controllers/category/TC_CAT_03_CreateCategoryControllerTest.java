@@ -12,7 +12,7 @@ import static org.mockito.Mockito.verify;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.category.CategoryController;
+import com.polycoffee.servlet.category.CategoryServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.support.Web;
 
@@ -28,7 +28,7 @@ class TC_CAT_03_CreateCategoryControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(service));
+        web.run(new CategoryServlet(service));
 
         // Kiểm tra
         verify(service, times(1)).create("Sinh tố");
@@ -46,7 +46,7 @@ class TC_CAT_03_CreateCategoryControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(service));
+        web.run(new CategoryServlet(service));
 
         // Kiểm tra
         verify(service).update(5, "Sinh tố");

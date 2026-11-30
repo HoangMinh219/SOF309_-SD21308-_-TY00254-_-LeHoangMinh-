@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.stats.StatsController;
+import com.polycoffee.servlet.stats.StatsServlet;
 import com.polycoffee.service.StatsService;
 import com.polycoffee.support.Web;
 
@@ -25,7 +25,7 @@ class TC_STATS_02_TopDrinksCustomRangeControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new StatsController(statsService));
+        web.run(new StatsServlet(statsService));
 
         // Kiểm tra
         verify(statsService).topDrinks(LocalDate.of(2026, 11, 1), LocalDate.of(2026, 11, 30));

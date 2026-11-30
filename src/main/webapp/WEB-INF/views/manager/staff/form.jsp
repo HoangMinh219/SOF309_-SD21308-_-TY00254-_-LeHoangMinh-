@@ -1,10 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Nhân viên"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
-<h1><c:out value="${empty staff.id ? 'Thêm' : 'Sửa'}"/> nhân viên</h1>
-<div class="card">
+<div class="card editor">
+  <h1><c:out value="${empty staff.id ? 'Thêm' : 'Sửa'}"/> nhân viên</h1>
   <form method="post" action="${ctx}/manager/staff">
     <input type="hidden" name="action" value="save">
     <input type="hidden" name="id" value="${staff.id}">

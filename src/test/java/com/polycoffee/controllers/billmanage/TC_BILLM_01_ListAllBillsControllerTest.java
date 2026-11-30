@@ -11,7 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.bill.BillManageController;
+import com.polycoffee.servlet.bill.BillManageServlet;
 import com.polycoffee.dto.BillSummary;
 import com.polycoffee.dto.Page;
 import com.polycoffee.service.BillService;
@@ -31,7 +31,7 @@ class TC_BILLM_01_ListAllBillsControllerTest {
         Web web = Web.get("/manager/bills", "page", "2").loginAs(manager);
 
         // Thực hiện
-        web.run(new BillManageController(billService));
+        web.run(new BillManageServlet(billService));
 
         // Kiểm tra
         verify(billService).listAll(manager, 2);
@@ -48,7 +48,7 @@ class TC_BILLM_01_ListAllBillsControllerTest {
         Web web = Web.get("/manager/bills").loginAs(manager);
 
         // Thực hiện
-        web.run(new BillManageController(billService));
+        web.run(new BillManageServlet(billService));
 
         // Kiểm tra
         verify(billService).listAll(manager, 1);

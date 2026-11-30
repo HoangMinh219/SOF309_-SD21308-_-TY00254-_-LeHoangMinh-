@@ -1,4 +1,4 @@
-package com.polycoffee.controller.bill;
+package com.polycoffee.servlet.bill;
 
 import java.io.IOException;
 
@@ -19,18 +19,18 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /** Quản lý hóa đơn phía quản lý: danh sách phân trang 10 dòng, xem chi tiết, hủy đơn (Lab 6 - Bài 1). */
 @WebServlet("/manager/bills")
-public class BillManageController extends HttpServlet {
+public class BillManageServlet extends HttpServlet {
     static final String LIST_VIEW = "/WEB-INF/views/manager/bill/list.jsp";
     static final String DETAIL_VIEW = "/WEB-INF/views/manager/bill/detail.jsp";
     static final String BASE_URL = "/manager/bills";
 
     private final BillService billService;
 
-    public BillManageController() {
+    public BillManageServlet() {
         this(new BillService());
     }
 
-    public BillManageController(BillService billService) {
+    public BillManageServlet(BillService billService) {
         this.billService = billService;
     }
 

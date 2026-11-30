@@ -7,7 +7,7 @@ import com.polycoffee.Entity.Drink;
 import com.polycoffee.Util.JdbcUtil;
 import com.polycoffee.Util.RowMapper;
 
-public class DrinkDAO {
+public class DrinkDAO implements CrudDAO<Drink, Integer> {
     private static final String COLUMNS = "id, name, image, unit_price, discount, available, category_id";
 
     private static final RowMapper<Drink> MAPPER = rs -> new Drink(
@@ -15,8 +15,9 @@ public class DrinkDAO {
             rs.getLong("unit_price"), rs.getDouble("discount"),
             rs.getBoolean("available"), rs.getInt("category_id"));
 
+    @Override
     public List<Drink> findAll() {
-        return JdbcUtil.executeQuery("SELECT " + COLUMNS + " FROM drinks ORDER BY id", MAPPER);
+        return findBySql("SELECT " + COLUMNS + " FROM drinks ORDER BY id");
     }
 
     /** Đồ uống đang bán, dùng cho trang chủ và màn hình tạo hóa đơn. */
@@ -25,7 +26,8 @@ public class DrinkDAO {
                 "SELECT " + COLUMNS + " FROM drinks WHERE available = 1 ORDER BY category_id, name", MAPPER);
     }
 
-    public Drink findById(int id) {
+    @Override
+    public Drink findById(Integer id) {
         return JdbcUtil.queryOne("SELECT " + COLUMNS + " FROM drinks WHERE id = ?", MAPPER, id);
     }
 
@@ -62,23 +64,31 @@ public class DrinkDAO {
         return where.toString();
     }
 
-    public int insert(Drink d) {
+    @Override
+    public Integer insert(Drink d) {
         return (int) JdbcUtil.executeInsert(
                 "INSERT INTO drinks(name, image, unit_price, discount, available, category_id) VALUES (?,?,?,?,?,?)",
                 d.getName(), d.getImage(), d.getUnitPrice(), d.getDiscount(), d.isAvailable(), d.getCategoryId());
     }
 
+    @Override
     public int update(Drink d) {
         return JdbcUtil.executeUpdate(
                 "UPDATE drinks SET name=?, image=?, unit_price=?, discount=?, available=?, category_id=? WHERE id=?",
                 d.getName(), d.getImage(), d.getUnitPrice(), d.getDiscount(), d.isAvailable(), d.getCategoryId(), d.getId());
     }
 
-    public int delete(int id) {
+    @Override
+    public int delete(Integer id) {
         return JdbcUtil.executeUpdate("DELETE FROM drinks WHERE id = ?", id);
     }
 
     public long countByCategory(int categoryId) {
         return JdbcUtil.queryOne("SELECT COUNT(*) FROM drinks WHERE category_id = ?", rs -> rs.getLong(1), categoryId);
+    }
+
+    @Override
+    public List<Drink> findBySql(String sql, Object... parameters) {
+        return JdbcUtil.executeQuery(sql, MAPPER, parameters);
     }
 }

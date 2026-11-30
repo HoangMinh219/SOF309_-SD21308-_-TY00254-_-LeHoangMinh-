@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<section class="card" aria-labelledby="category-form-title">
+  <h2 id="category-form-title">Thông tin loại đồ uống</h2>
+  <form method="post" action="${ctx}/manager/categories">
+    <input type="hidden" name="action" value="save">
+    <input type="hidden" name="id" value="${category.id}">
+    <label for="name">Tên loại đồ uống</label>
+    <input id="name" name="name" required maxlength="100" value="<c:out value='${category.name}'/>" autofocus>
+    <p><button class="btn" type="submit">${empty category.id ? 'Thêm mới' : 'Cập nhật'}</button> <a class="btn secondary" href="${ctx}/manager/categories">Làm mới</a></p>
+  </form>
+</section>

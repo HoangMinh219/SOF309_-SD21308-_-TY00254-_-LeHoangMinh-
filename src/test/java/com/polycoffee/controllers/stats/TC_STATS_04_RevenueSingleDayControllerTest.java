@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.stats.StatsController;
+import com.polycoffee.servlet.stats.StatsServlet;
 import com.polycoffee.dto.RevenuePoint;
 import com.polycoffee.dto.RevenueReport;
 import com.polycoffee.service.StatsService;
@@ -32,7 +32,7 @@ class TC_STATS_04_RevenueSingleDayControllerTest {
                 .loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new StatsController(statsService));
+        web.run(new StatsServlet(statsService));
 
         // Kiểm tra
         verify(statsService).revenue(day, day);

@@ -1,4 +1,4 @@
-package com.polycoffee.controller.drink;
+package com.polycoffee.servlet.drink;
 
 import java.io.IOException;
 
@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /** Quản lý đồ uống: tìm kiếm (tên, loại, trạng thái) + phân trang 10 dòng, và CRUD (Lab 5 - Bài 1). */
 @WebServlet("/manager/drinks")
 @MultipartConfig(maxFileSize = 2 * 1024 * 1024)
-public class DrinkController extends HttpServlet {
+public class DrinkServlet extends HttpServlet {
     static final String LIST_VIEW = "/WEB-INF/views/manager/drink/list.jsp";
     static final String FORM_VIEW = "/WEB-INF/views/manager/drink/form.jsp";
     static final String LIST_URL = "/manager/drinks";
@@ -29,11 +29,11 @@ public class DrinkController extends HttpServlet {
     private final DrinkService drinkService;
     private final CategoryService categoryService;
 
-    public DrinkController() {
+    public DrinkServlet() {
         this(new DrinkService(), new CategoryService());
     }
 
-    public DrinkController(DrinkService drinkService, CategoryService categoryService) {
+    public DrinkServlet(DrinkService drinkService, CategoryService categoryService) {
         this.drinkService = drinkService;
         this.categoryService = categoryService;
     }

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import com.polycoffee.controller.drink.DrinkController;
+import com.polycoffee.servlet.drink.DrinkServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -31,7 +31,7 @@ class TC_DRINK_03_InvalidPageParamControllerTest {
         Web web = Web.get("/manager/drinks", "page", pageParam).loginAs(Web.manager());
 
         // Thực hiện
-        assertDoesNotThrow(() -> web.run(new DrinkController(drinkService, categoryService)));
+        assertDoesNotThrow(() -> web.run(new DrinkServlet(drinkService, categoryService)));
 
         // Kiểm tra
         verify(drinkService).search("", null, null, expectedPage);

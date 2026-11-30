@@ -14,7 +14,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.Drink;
-import com.polycoffee.controller.home.HomeController;
+import com.polycoffee.servlet.home.HomeServlet;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
 import com.polycoffee.support.Web;
@@ -31,7 +31,7 @@ class TC_HOME_02_NoDrinksControllerTest {
         when(drinkService.findAvailable()).thenReturn(new ArrayList<>());
         when(categoryService.findAll()).thenReturn(new ArrayList<>());
         Web web = Web.get("/home");
-        HomeController controller = new HomeController(drinkService, categoryService);
+        HomeServlet controller = new HomeServlet(drinkService, categoryService);
 
         // Thực hiện
         assertDoesNotThrow(() -> web.run(controller));

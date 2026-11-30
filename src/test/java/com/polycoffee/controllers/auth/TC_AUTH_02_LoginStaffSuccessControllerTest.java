@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.auth.AuthController;
+import com.polycoffee.servlet.auth.AuthServlet;
 import com.polycoffee.service.AuthService;
 import com.polycoffee.support.Web;
 
@@ -25,7 +25,7 @@ class TC_AUTH_02_LoginStaffSuccessControllerTest {
         Web web = Web.post("/login", "email", "staff1@polycoffee.com", "password", "123456");
 
         // Thực hiện
-        web.run(new AuthController(authService));
+        web.run(new AuthServlet(authService));
 
         // Kiểm tra
         assertEquals("/polycoffee/staff/bills", web.redirectedTo());

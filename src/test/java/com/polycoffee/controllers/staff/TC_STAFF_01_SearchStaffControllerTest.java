@@ -11,7 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.staff.StaffController;
+import com.polycoffee.servlet.staff.StaffServlet;
 import com.polycoffee.dto.Page;
 import com.polycoffee.service.UserService;
 import com.polycoffee.support.Web;
@@ -28,7 +28,7 @@ class TC_STAFF_01_SearchStaffControllerTest {
         when(service.search("Nhân", "staff1", true, 1)).thenReturn(page);
         Web web = Web.get("/manager/staff", "name", "Nhân", "email", "staff1", "enabled", "true", "page", "1");
         // Thực hiện
-        web.run(new StaffController(service));
+        web.run(new StaffServlet(service));
         // Kiểm tra
         verify(service).search("Nhân", "staff1", true, 1);
         assertEquals(page, web.attr("page"));
@@ -42,7 +42,7 @@ class TC_STAFF_01_SearchStaffControllerTest {
         UserService service = mock(UserService.class);
         Web web = Web.get("/manager/staff");
         // Thực hiện
-        web.run(new StaffController(service));
+        web.run(new StaffServlet(service));
         // Kiểm tra
         verify(service).search("", "", null, 1);
         assertEquals("/WEB-INF/views/manager/staff/list.jsp", web.forwardedTo());

@@ -1,6 +1,5 @@
 package com.polycoffee.controllers.category;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -9,7 +8,7 @@ import static org.mockito.Mockito.when;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.category.CategoryController;
+import com.polycoffee.servlet.category.CategoryServlet;
 import com.polycoffee.exception.NotFoundException;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.support.Web;
@@ -27,7 +26,7 @@ class TC_CAT_02_EditNotFoundControllerTest {
         Web web = Web.get("/manager/categories", "action", "edit", "id", "9999").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new CategoryController(service));
+        web.run(new CategoryServlet(service));
 
         // Kiểm tra
         verify(web.resp).sendError(404, message);

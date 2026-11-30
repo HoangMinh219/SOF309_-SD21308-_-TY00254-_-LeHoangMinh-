@@ -3,8 +3,8 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Đồ uống"/>
 <%@ include file="/WEB-INF/views/_header.jspf" %>
-<h1><c:out value="${empty drink.id ? 'Thêm' : 'Sửa'}"/> đồ uống</h1>
-<div class="card">
+<div class="card editor">
+  <h1><c:out value="${empty drink.id ? 'Thêm' : 'Sửa'}"/> đồ uống</h1>
   <form method="post" action="${ctx}/manager/drinks" enctype="multipart/form-data">
     <input type="hidden" name="action" value="save">
     <input type="hidden" name="id" value="${drink.id}">

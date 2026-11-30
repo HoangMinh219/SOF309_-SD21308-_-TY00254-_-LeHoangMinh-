@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.Category;
 import com.polycoffee.Entity.Drink;
-import com.polycoffee.controller.drink.DrinkController;
+import com.polycoffee.servlet.drink.DrinkServlet;
 import com.polycoffee.dto.Page;
 import com.polycoffee.service.CategoryService;
 import com.polycoffee.service.DrinkService;
@@ -34,7 +34,7 @@ class TC_DRINK_01_ListDefaultControllerTest {
         Web web = Web.get("/manager/drinks").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new DrinkController(drinkService, categoryService));
+        web.run(new DrinkServlet(drinkService, categoryService));
 
         // Kiểm tra
         verify(drinkService).search("", null, null, 1);

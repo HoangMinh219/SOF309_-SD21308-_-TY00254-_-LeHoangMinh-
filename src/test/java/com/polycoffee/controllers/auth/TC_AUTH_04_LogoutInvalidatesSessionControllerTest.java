@@ -8,7 +8,7 @@ import static org.mockito.Mockito.verify;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.polycoffee.controller.auth.AuthController;
+import com.polycoffee.servlet.auth.AuthServlet;
 import com.polycoffee.service.AuthService;
 import com.polycoffee.support.Web;
 
@@ -23,7 +23,7 @@ class TC_AUTH_04_LogoutInvalidatesSessionControllerTest {
         Web web = Web.get("/logout").loginAs(Web.manager());
 
         // Thực hiện
-        web.run(new AuthController(authService));
+        web.run(new AuthServlet(authService));
 
         // Kiểm tra
         verify(web.session, times(1)).invalidate();

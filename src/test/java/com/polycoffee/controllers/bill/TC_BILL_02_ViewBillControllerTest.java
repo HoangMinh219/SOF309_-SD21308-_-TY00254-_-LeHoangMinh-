@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import com.polycoffee.Entity.Drink;
 import com.polycoffee.Entity.User;
-import com.polycoffee.controller.bill.BillController;
+import com.polycoffee.servlet.bill.PosServlet;
 import com.polycoffee.dto.BillSummary;
 import com.polycoffee.dto.BillView;
 import com.polycoffee.service.BillService;
@@ -36,7 +36,7 @@ class TC_BILL_02_ViewBillControllerTest {
         Web web = Web.get("/staff/bills", "action", "view", "id", "42").loginAs(staff);
 
         // Thực hiện
-        web.run(new BillController(billService, drinkService));
+        web.run(new PosServlet(billService, drinkService));
 
         // Kiểm tra
         assertEquals(bill, web.attr("bill"));

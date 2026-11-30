@@ -1,4 +1,4 @@
-package com.polycoffee.controller.stats;
+package com.polycoffee.servlet.stats;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -16,18 +16,18 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /** Thống kê theo khoảng thời gian: top 5 đồ uống bán chạy và doanh thu dạng biểu đồ (Lab 6 - Bài 2, 3). */
 @WebServlet(urlPatterns = {"/manager/stats/top-drinks", "/manager/stats/revenue"})
-public class StatsController extends HttpServlet {
+public class StatsServlet extends HttpServlet {
     static final String TOP_VIEW = "/WEB-INF/views/manager/stats/top-drinks.jsp";
     static final String REVENUE_VIEW = "/WEB-INF/views/manager/stats/revenue.jsp";
     static final int DEFAULT_DAYS = 30;
 
     private final StatsService statsService;
 
-    public StatsController() {
+    public StatsServlet() {
         this(new StatsService());
     }
 
-    public StatsController(StatsService statsService) {
+    public StatsServlet(StatsService statsService) {
         this.statsService = statsService;
     }
 
