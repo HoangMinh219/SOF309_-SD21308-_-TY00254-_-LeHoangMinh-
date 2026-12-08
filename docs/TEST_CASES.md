@@ -1,6 +1,6 @@
 # TEST CASES - PolyCoffee
 
-> Bộ test case **Unit Test cho Controller** (lộ trình tuần 2) của website PolyCoffee (Servlet/JSP + JDBC + MySQL). Viết theo cấu trúc của Slide 7: **Test case ID, Unit to test, Assumptions, Test data, Steps to be executed, Expected result, Actual result, Comments**.
+> Bộ test case **Unit Test cho Controller** (lộ trình tuần 2) của website PolyCoffee (Servlet/JSP + JDBC + MySQL). Viết theo cấu trúc của Slide 7: **Mã Test Case, Đơn vị kiểm thử, Điều kiện / Giả định, Dữ liệu kiểm thử, Các bước thực hiện, Kết quả mong đợi, Công cụ, Kết quả thực tế, Ghi chú**.
 > Đi kèm [`SPECIFICATIONS.md`](SPECIFICATIONS.md) (đặc tả) và [`TEST_PLAN.md`](TEST_PLAN.md) (kế hoạch kiểm thử).
 
 ## 1. Quy ước
@@ -10,8 +10,8 @@
 * **Kỹ thuật thiết kế:** Phân vùng tương đương (Equivalence Partitioning) và Phân tích giá trị biên (Boundary Value Analysis).
 * **Mức kiểm thử:** Unit test Controller với `HttpServletRequest/Response` giả lập (Mockito, lớp `support/Web.java`). Đa số test giả lập luôn Service; các test kiểm tra biên của Form (`TC_AUTH_03`, `TC_CAT_04`) dùng Service thật và chỉ giả lập DAO, để kiểm tra đường đi Form -> Controller -> Service. Test chạy được khi không có Tomcat và MySQL.
 * **Công cụ:** `JUnit` (chỉ JUnit 5 Unit Test Controller), `JUnit + Selenium` (có kiểm thử cả ở tầng Unit JUnit 5 và/hoặc giao diện Selenium 4 POM). Repo hiện chưa triển khai `TestNG` nên không có ca nào dùng `TestNG` hay cả 3 công cụ.
-* **Actual result:** `Pass` / `Fail` ghi theo kết quả chạy `mvn test` (xem mục 4).
-* Thông báo lỗi trong cột Expected result là nội dung chính; test kiểm tra loại ngoại lệ và đoạn nội dung nêu trong dấu ngoặc kép.
+* **Kết quả thực tế:** `Pass` / `Fail` ghi theo kết quả chạy `mvn test` (xem mục 4).
+* Thông báo lỗi trong cột Kết quả mong đợi là nội dung chính; test kiểm tra loại ngoại lệ và đoạn nội dung nêu trong dấu ngoặc kép.
 * Đường dẫn redirect viết với context path `/polycoffee` (giá trị giả lập trong test).
 
 ## 2. Thống kê
@@ -34,7 +34,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/auth/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_AUTH_01** | AuthController.doPost (/login) | AuthService (mock) trả về User quản lý | email=manager@polycoffee.com, password=123456, User(id=1, manager=true, enabled=true) | 1. Mock request POST /login với email, password.<br>2. Gọi controller.service(req, resp). | Session lưu user (attribute `user`); redirect tới `/polycoffee/manager/bills`; không forward. | JUnit + Selenium | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y1, Y2. File: `controllers/auth/TC_AUTH_01_LoginManagerSuccessControllerTest.java` |
 | **TC_AUTH_02** | AuthController.doPost (/login) | AuthService (mock) trả về User nhân viên | email=staff1@polycoffee.com, password=123456, User(id=2, manager=false) | 1. Mock request POST /login.<br>2. Gọi controller.service(req, resp). | Redirect tới `/polycoffee/staff/bills`; user được lưu vào session. | JUnit + Selenium | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y1, Y2. File: `controllers/auth/TC_AUTH_02_LoginStaffSuccessControllerTest.java` |
@@ -45,7 +45,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/home/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_HOME_01** | HomeController.doGet (/home) | DrinkService (mock) trả 3 đồ uống đang bán; CategoryService (mock) trả 2 loại | Không cần đăng nhập | 1. Mock request GET /home.<br>2. Gọi controller.service(req, resp). | Request có attribute `drinks` (3 phần tử) và `categories` (2 phần tử); forward tới `/WEB-INF/views/home.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Slide 1 - Khách hàng. File: `controllers/home/TC_HOME_01_ShowDrinksControllerTest.java` |
 | **TC_HOME_02** | HomeController.doGet (/home) | DrinkService và CategoryService (mock) trả danh sách rỗng | Danh sách rỗng | 1. Mock request GET /home.<br>2. Gọi controller.service(req, resp). | Vẫn forward tới home.jsp, attribute `drinks` là danh sách rỗng (không phải null), không ném lỗi. | JUnit | Pass | Loại: BV (Giá trị biên). Kỹ thuật: Giá trị biên (danh sách rỗng). Yêu cầu: Slide 1 - Khách hàng. File: `controllers/home/TC_HOME_02_NoDrinksControllerTest.java` |
@@ -54,7 +54,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/category/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_CAT_01** | CategoryController.doGet (/manager/categories) | CategoryService (mock) trả 4 loại | Không có tham số action | 1. Mock request GET /manager/categories.<br>2. Gọi controller.service. | Attribute `categories` có 4 phần tử; forward tới `/WEB-INF/views/manager/category/list.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y3. File: `controllers/category/TC_CAT_01_ListCategoriesControllerTest.java` |
 | **TC_CAT_02** | CategoryController.doGet (?action=edit) | CategoryService.findById (mock) ném NotFoundException | action=edit, id=9999 | 1. Mock request GET ?action=edit&id=9999.<br>2. Gọi controller.service. | response.sendError(404, thông báo); không forward. | JUnit | Pass | Loại: EX (Invalid / Exception). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y3. File: `controllers/category/TC_CAT_02_EditNotFoundControllerTest.java` |
@@ -65,7 +65,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/drink/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_DRINK_01** | DrinkController.doGet (/manager/drinks) | DrinkService.search (mock) trả Page 1/1; CategoryService trả 4 loại | Không có tham số | 1. Mock request GET /manager/drinks.<br>2. Gọi controller.service. | drinkService.search("", null, null, 1) được gọi; attributes `page`, `categories`, `keyword`, `query` được đặt; forward tới `/WEB-INF/views/manager/drink/list.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y3. File: `controllers/drink/TC_DRINK_01_ListDefaultControllerTest.java` |
 | **TC_DRINK_02** | DrinkController.doGet (/manager/drinks) | DrinkService.search (mock) | keyword=cà phê, categoryId=1, available=false, page=2 | 1. Mock request GET với các tham số.<br>2. Gọi controller.service. | drinkService.search("cà phê", 1, false, 2) được gọi đúng tham số; attribute `query` chứa keyword (đã URL-encode), categoryId=1 và available=false để giữ bộ lọc khi chuyển trang. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương (tổ hợp bộ lọc). Yêu cầu: Lab 5 - Bài 1. File: `controllers/drink/TC_DRINK_02_SearchByNameCategoryStatusControllerTest.java` |
@@ -76,7 +76,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/staff/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_STAFF_01** | StaffController.doGet (/manager/staff) | UserService.search (mock) trả Page | name=Nhân, email=staff1, enabled=true, page=1; và trường hợp không có tham số | 1. Mock request GET với tham số.<br>2. Gọi controller.service. | userService.search("Nhân", "staff1", true, 1) được gọi; không tham số thì search("", "", null, 1); attribute `page`, `query` được đặt; forward tới `/WEB-INF/views/manager/staff/list.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương (tổ hợp bộ lọc). Yêu cầu: Lab 5 - Bài 2. File: `controllers/staff/TC_STAFF_01_SearchStaffControllerTest.java` |
 | **TC_STAFF_02** | StaffController.doPost (action=save) | UserService (mock) không ném lỗi | id rỗng, fullname=Nguyễn An, email=an@polycoffee.com, password=abc123, enabled=true | 1. Mock request POST.<br>2. Gọi controller.service. | userService.create được gọi với User(fullname="Nguyễn An", email="an@polycoffee.com", manager=false, enabled=true) và password thô "abc123"; redirect tới `/polycoffee/manager/staff`. | JUnit + Selenium | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Y3. File: `controllers/staff/TC_STAFF_02_CreateStaffControllerTest.java` |
@@ -85,7 +85,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/bill/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_BILL_01** | BillController.doPost (action=create) | Session user nhân viên id=2; BillService.createBill (mock) trả 42 | action=create | 1. Mock request POST /staff/bills.<br>2. Gọi controller.service. | billService.createBill(user) được gọi; flash "Đã tạo phiếu bán hàng #42"; redirect tới `/polycoffee/staff/bills?action=view&id=42`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Slide 1. File: `controllers/bill/TC_BILL_01_CreateBillRedirectsControllerTest.java` |
 | **TC_BILL_02** | BillController.doGet (?action=view) | BillService.getBill (mock) trả BillView; DrinkService.findAvailable trả 1 đồ uống | action=view, id=42 | 1. Mock request GET.<br>2. Gọi controller.service. | Attribute `bill` và `drinks` được đặt; forward tới `/WEB-INF/views/staff/bill/detail.jsp`; không redirect. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Slide 1. File: `controllers/bill/TC_BILL_02_ViewBillControllerTest.java` |
@@ -95,7 +95,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/billmanage/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_BILLM_01** | BillManageController.doGet (/manager/bills) | Session user quản lý; BillService.listAll (mock) trả Page | page=2; và trường hợp không có tham số | 1. Mock request GET.<br>2. Gọi controller.service. | billService.listAll(manager, 2) được gọi (không tham số thì page=1); attribute `page` được đặt; forward tới `/WEB-INF/views/manager/bill/list.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Lab 6 - Bài 1. File: `controllers/billmanage/TC_BILLM_01_ListAllBillsControllerTest.java` |
 | **TC_BILLM_02** | BillManageController.doPost (action=cancel) | Session user quản lý; BillService.cancelByManager (mock) | action=cancel, id=42; và action không hợp lệ | 1. Mock request POST /manager/bills.<br>2. Gọi controller.service. | billService.cancelByManager(42, manager) được gọi; flash "Đã hủy hóa đơn #42"; redirect tới `/polycoffee/manager/bills?action=view&id=42`. Khi action sai: sendError(400). | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Lab 6 - Bài 1. File: `controllers/billmanage/TC_BILLM_02_CancelBillControllerTest.java` |
@@ -104,7 +104,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/controllers/stats/`*
 
-| Test case ID | Unit to test | Assumptions | Test data | Steps to be executed | Expected result | Công cụ | Actual result | Comments |
+| Mã Test Case | Đơn vị kiểm thử | Điều kiện / Giả định | Dữ liệu kiểm thử | Các bước thực hiện | Kết quả mong đợi | Công cụ | Kết quả thực tế | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | **TC_STATS_01** | StatsController.doGet (/manager/stats/top-drinks) | StatsService.topDrinks (mock) trả danh sách đồ uống | Không có from/to | 1. Mock request GET /manager/stats/top-drinks.<br>2. Gọi controller.service. | statsService.topDrinks(hôm nay - 29 ngày, hôm nay) được gọi; attributes `topDrinks`, `to` được đặt; forward tới `/WEB-INF/views/manager/stats/top-drinks.jsp`. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Lab 6 - Bài 2. File: `controllers/stats/TC_STATS_01_TopDrinksDefaultRangeControllerTest.java` |
 | **TC_STATS_02** | StatsController.doGet (/manager/stats/top-drinks) | StatsService.topDrinks (mock) | from=2026-11-01, to=2026-11-30 | 1. Mock request GET với from, to.<br>2. Gọi controller.service. | statsService.topDrinks(LocalDate 2026-11-01, LocalDate 2026-11-30) được gọi đúng tham số; attributes `from`, `to` là hai ngày đó. | JUnit | Pass | Loại: HP (Happy path). Kỹ thuật: Phân vùng tương đương. Yêu cầu: Lab 6 - Bài 2. File: `controllers/stats/TC_STATS_02_TopDrinksCustomRangeControllerTest.java` |
@@ -115,7 +115,7 @@
 
 *Thư mục: `src/test/java/com/polycoffee/ui/tests/` (`LoginTest`, `RegisterTest`, `CrudTest` — chạy bằng JUnit 5 `@Tag("ui")` + Selenium 4 POM, lệnh `mvn test -Pui`)*
 
-| Test case ID | Class kiểm thử | Mô tả kịch bản | Kết quả mong đợi | Công cụ | Trạng thái |
+| Mã Test Case | Class kiểm thử | Mô tả kịch bản | Kết quả mong đợi | Công cụ | Trạng thái |
 |---|---|---|---|---|---|
 | **UI_LOGIN_01** | `LoginTest` | Đăng nhập quản lý đúng | Về `/manager/bills`, header có tên người dùng | JUnit + Selenium | Cần chạy web local (`-Pui`) |
 | **UI_LOGIN_02** | `LoginTest` | Đăng nhập nhân viên đúng | Về `/staff/bills` | JUnit + Selenium | Cần chạy web local (`-Pui`) |
