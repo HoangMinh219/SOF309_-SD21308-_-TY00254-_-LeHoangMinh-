@@ -7,8 +7,9 @@ package com.polycoffee.ui.support;
 public final class TestConfig {
     /** Địa chỉ gốc của web đang chạy (gồm context path). */
     public static final String BASE_URL = trimSlash(System.getProperty("base.url", "http://localhost:8080/polycoffee"));
-    /** true: chạy Chrome ẩn (dùng cho CI); false (mặc định): hiện cửa sổ Chrome để quan sát. */
-    public static final boolean HEADLESS = Boolean.parseBoolean(System.getProperty("headless", "false"));
+    /** true: chạy Chrome ẩn (tự bật khi chạy trên GitHub Actions CI=true); false: hiện cửa sổ Chrome. */
+    public static final boolean HEADLESS = Boolean.parseBoolean(
+            System.getProperty("headless", System.getenv("CI") != null ? "true" : "false"));
     /** Thời gian tối đa (giây) cho mỗi lần WebDriverWait. */
     public static final int WAIT_SECONDS = Integer.getInteger("wait.seconds", 10);
 

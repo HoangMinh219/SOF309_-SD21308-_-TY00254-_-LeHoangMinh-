@@ -1,131 +1,137 @@
 package com.polycoffee.ui.tests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 
 import com.polycoffee.ui.pages.CrudPage;
+import com.polycoffee.ui.pages.LoginPage;
+import com.polycoffee.ui.support.DriverFactory;
+import com.polycoffee.ui.support.TestConfig;
 
 /**
- * Kịch bản UI cho CRUD "Loại đồ uống" dùng CrudPage.
- * Mỗi test tự tạo dữ liệu có tên duy nhất và dọn sạch sau khi chạy xong.
+ * Kịch bản TestNG + Selenium UI cho CRUD "Loại đồ uống" (dùng CrudPage).
+ * Luồng Tạo -> Sửa -> Xóa nối bằng dependsOnMethods: bước trước lỗi thì bước sau tự SKIP.
  */
-class CrudTest extends BaseTest {
+public class CrudTest extends BaseTest {
     private CrudPage crudPage;
-    /** Các loại đã tạo trong test hiện tại, sẽ bị xóa ở @AfterEach nếu còn tồn tại. */
-    private final List<String> createdNames = new ArrayList<>();
+    private final List<String> createdInMethod = new ArrayList<>();
 
-    /** Trước mỗi test: đăng nhập quản lý và tạo đối tượng CrudPage. */
-    @BeforeEach
-    void setUp() {
+    private final String lifecycleOriginalName = uniqueName("Thêm");
+    private final String lifecycleUpdatedName = uniqueName("Mới");
+
+    @BeforeMethod(alwaysRun = true)
+    public void setUpCrud() {
         loginAsManager();
         crudPage = new CrudPage(driver);
     }
 
-    /** Sau mỗi test: xóa các loại đã tạo (nếu còn) để database không bị tích rác. */
-    @AfterEach
-    void cleanUp() {
-        crudPage.openList();
-        for (String name : createdNames) {
-            if (crudPage.isCategoryListed(name)) {
-                crudPage.delete(name);
+    @AfterMethod(alwaysRun = true)
+    public void cleanUpMethodData() {
+        if (crudPage == null || createdInMethod.isEmpty()) {
+            return;
+        }
+        try {
+            crudPage.openList();
+            for (String name : createdInMethod) {
+                if (crudPage.isCategoryListed(name)) {
+                    crudPage.delete(name);
+                }
             }
+        } finally {
+            createdInMethod.clear();
         }
     }
 
-    /** Thêm loại mới hợp lệ thì có thông báo thành công và tên loại xuất hiện trong danh sách. */
-    @Test
-    @DisplayName("UI_CRUD_01: Thêm loại đồ uống mới thành công")
-    void createCategory_showsSuccessAndAppearsInList() {
-        String name = track(uniqueName("Thêm"));
+    @AfterClass(alwaysRun = true)
+    public void cleanUpLifecycleData() {
+        WebDriver cleanupDriver = DriverFactory.createChrome();
+        try {
+            new LoginPage(cleanupDriver).open().loginAndWait(TestConfig.MANAGER_EMAIL, TestConfig.PASSWORD);
+            CrudPage page = new CrudPage(cleanupDriver).openList();
+            if (page.isCategoryListed(lifecycleOriginalName)) {
+                page.delete(lifecycleOriginalName);
+            }
+            if (page.isCategoryListed(lifecycleUpdatedName)) {
+                page.delete(lifecycleUpdatedName);
+            }
+        } finally {
+            cleanupDriver.quit();
+        }
+    }
 
-        // Mở danh sách, bấm Thêm, nhập tên và Lưu
+    /** Bước 1: Thêm loại mới hợp lệ. */
+    @Test(groups = "smoke", description = "UI_CRUD_01: Thêm loại đồ uống mới thành công")
+    public void createCategory_showsSuccessAndAppearsInList() {
         crudPage.openList().clickAdd();
-        assertEquals("Thêm loại đồ uống", crudPage.getFormTitle());
-        crudPage.save(name);
+        assertEquals(crudPage.getFormTitle(), "Thêm loại đồ uống");
+        crudPage.save(lifecycleOriginalName);
 
-        // Kiểm tra: có thông báo thành công và dòng mới nằm trong bảng
-        assertEquals("Đã thêm loại đồ uống", crudPage.getSuccessMessage());
-        assertTrue(crudPage.isCategoryListed(name));
+        assertEquals(crudPage.getSuccessMessage(), "Đã thêm loại đồ uống");
+        assertTrue(crudPage.isCategoryListed(lifecycleOriginalName));
     }
 
-    /** Sửa tên một loại thì tên mới xuất hiện, tên cũ biến mất khỏi danh sách. */
-    @Test
-    @DisplayName("UI_CRUD_02: Sửa tên loại đồ uống thành công")
-    void updateCategory_replacesOldName() {
-        String oldName = track(uniqueName("Cũ"));
-        String newName = track(uniqueName("Mới"));
-        crudPage.create(oldName);
+    /** Bước 2 (dependsOnMethods): Sửa tên loại vừa tạo ở Bước 1. */
+    @Test(groups = "regression", dependsOnMethods = "createCategory_showsSuccessAndAppearsInList",
+            description = "UI_CRUD_02: Sửa tên loại đồ uống thành công")
+    public void updateCategory_replacesOldName() {
+        crudPage.openList().rename(lifecycleOriginalName, lifecycleUpdatedName);
 
-        // Bấm Sửa ở dòng vừa tạo, đổi tên rồi Lưu
-        crudPage.rename(oldName, newName);
-
-        // Kiểm tra: thông báo cập nhật, tên mới có mặt, tên cũ không còn
-        assertEquals("Đã cập nhật loại đồ uống", crudPage.getSuccessMessage());
-        assertTrue(crudPage.isCategoryListed(newName));
-        assertFalse(crudPage.isCategoryListed(oldName));
+        assertEquals(crudPage.getSuccessMessage(), "Đã cập nhật loại đồ uống");
+        assertTrue(crudPage.isCategoryListed(lifecycleUpdatedName));
+        assertFalse(crudPage.isCategoryListed(lifecycleOriginalName));
     }
 
-    /** Xóa loại chưa có đồ uống: xác nhận hộp thoại thì dòng bị xóa khỏi danh sách. */
-    @Test
-    @DisplayName("UI_CRUD_03: Xóa loại đồ uống (đồng ý hộp thoại xác nhận)")
-    void deleteCategory_removesRow() {
-        String name = track(uniqueName("Xóa"));
-        crudPage.create(name);
-        assertTrue(crudPage.isCategoryListed(name));
+    /** Bước 3 (dependsOnMethods): Xóa loại đã sửa ở Bước 2 (đồng ý hộp thoại confirm). */
+    @Test(groups = "regression", dependsOnMethods = "updateCategory_replacesOldName",
+            description = "UI_CRUD_03: Xóa loại đồ uống (đồng ý hộp thoại xác nhận)")
+    public void deleteCategory_removesRow() {
+        crudPage.openList();
+        assertTrue(crudPage.isCategoryListed(lifecycleUpdatedName));
 
-        // Bấm Xóa, đồng ý hộp thoại confirm
-        crudPage.delete(name);
+        crudPage.delete(lifecycleUpdatedName);
 
-        // Kiểm tra: thông báo đã xóa và dòng không còn trong bảng
-        assertEquals("Đã xóa loại đồ uống", crudPage.getSuccessMessage());
-        assertFalse(crudPage.isCategoryListed(name));
+        assertEquals(crudPage.getSuccessMessage(), "Đã xóa loại đồ uống");
+        assertFalse(crudPage.isCategoryListed(lifecycleUpdatedName));
     }
 
-    /** Thêm loại trùng tên có sẵn thì server báo lỗi và ở lại form (kèm tên đã nhập). */
-    @Test
-    @DisplayName("UI_CRUD_04: Thêm loại trùng tên báo lỗi")
-    void createDuplicateCategory_showsError() {
+    /** Thêm loại trùng tên có sẵn thì server báo lỗi và ở lại form. */
+    @Test(groups = "regression", description = "UI_CRUD_04: Thêm loại trùng tên báo lỗi")
+    public void createDuplicateCategory_showsError() {
         String name = track(uniqueName("Trùng"));
         crudPage.create(name);
 
-        // Thêm lần nữa với đúng tên đó
         crudPage.openList().clickAdd();
         crudPage.save(name);
 
-        // Kiểm tra: hiện lỗi trùng tên, form vẫn hiển thị
-        assertEquals("Tên loại đồ uống đã tồn tại", crudPage.getErrorMessage());
+        assertEquals(crudPage.getErrorMessage(), "Tên loại đồ uống đã tồn tại");
         assertTrue(crudPage.isFormDisplayed());
     }
 
     /** Để trống tên bị trình duyệt chặn (required), không gửi form đi. */
-    @Test
-    @DisplayName("UI_CRUD_05: Để trống tên loại bị chặn bởi validate HTML5")
-    void createCategoryWithEmptyName_isBlockedByBrowser() {
-        // Mở form thêm, để trống tên và bấm Lưu
+    @Test(groups = "regression", description = "UI_CRUD_05: Để trống tên loại bị chặn bởi validate HTML5")
+    public void createCategoryWithEmptyName_isBlockedByBrowser() {
         crudPage.openList().clickAdd();
         crudPage.submit();
 
-        // Kiểm tra: ô tên có thông báo lỗi của trình duyệt và vẫn ở trang form
         assertFalse(crudPage.getNameValidationMessage().isEmpty());
         assertTrue(crudPage.getCurrentUrl().contains("action=new"));
     }
 
-    /** Ghi nhớ tên để dọn dẹp ở @AfterEach, trả lại chính tên đó cho tiện dùng. */
     private String track(String name) {
-        createdNames.add(name);
+        createdInMethod.add(name);
         return name;
     }
 
-    /** Tên duy nhất theo thời gian, tối đa 100 ký tự theo ràng buộc của hệ thống. */
     private static String uniqueName(String prefix) {
         return "UI " + prefix + " " + System.currentTimeMillis();
     }

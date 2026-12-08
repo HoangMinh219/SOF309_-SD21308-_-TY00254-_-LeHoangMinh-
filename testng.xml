@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    Bộ Selenium UI + TestNG của PolyCoffee (Tuần 4 - Y4 phần 2).
+    Cần PolyCoffee đang chạy trên Tomcat 11 + MySQL 8 (nạp database/polycoffee.sql).
+    Chạy toàn bộ:     mvn test -Pui
+    Chỉ nhóm smoke:   mvn test -Pui -Dgroups=smoke
+    Chạy headless:    mvn test -Pui -Dheadless=true
+    Đổi URL:          mvn test -Pui -Dbase.url=http://localhost:8080/polycoffee
+-->
+<suite name="PolyCoffee UI Suite" verbose="1" parallel="none">
+    <listeners>
+        <listener class-name="com.polycoffee.ui.listeners.ScreenshotListener"/>
+    </listeners>
+
+    <test name="PolyCoffee UI - smoke + regression" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.polycoffee.ui.tests.LoginTest"/>
+            <class name="com.polycoffee.ui.tests.RegisterTest"/>
+            <class name="com.polycoffee.ui.tests.CrudTest"/>
+        </classes>
+    </test>
+</suite>
